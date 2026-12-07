@@ -229,9 +229,9 @@ def unpublished_streams(streams: list[dict], load_watermark, should_skip) -> tup
     """Drop tips whose observation day was already published (watermark).
 
     A recovered processing file must not be broadcast again after slot-0
-    already saved the watermark. Same-day value changes are also dropped —
-    oracle tips are once per observation day. History rows have no
-    observation_date and are always kept.
+    already saved the watermark. Same-day value changes and older observation
+    days are also dropped — oracle tips only advance the watermark. History
+    rows have no observation_date and are always kept.
     """
     send: list[dict] = []
     skip: list[dict] = []

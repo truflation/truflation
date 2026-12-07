@@ -14,9 +14,9 @@ An empty frame is not buffered. A tip that matches the watermark is not buffered
 | ------------------------------------- | ------- |
 | No watermark yet                      | Publish |
 | Newer observation day, any value      | Publish |
-| Same observation day, any value       | Skip    |
+| Same or older observation day, any value | Skip |
 
-Same-day value changes (manual recomputes, source fixes) stay in MariaDB / the API; they do not mint a second TN tip for that observation day.
+Same-day value changes and older tips from partial reruns stay in MariaDB / the API; they do not mint a TN tip or rewind the watermark.
 
 The watermark is written after the insert succeeds. It is also written when every transaction was broadcast but confirmation timed out, so a retry does not mint a second on-chain date for that tip.
 
