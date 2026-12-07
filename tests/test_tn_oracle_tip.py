@@ -49,9 +49,10 @@ class TestOracleTipRecords(unittest.TestCase):
         watermark = {'observation_date': '2026-09-19', 'value': 3.20}
         self.assertFalse(_should_skip_oracle_tip('2026-09-20', 3.20, watermark))
 
-    def test_publish_when_same_day_value_changes(self):
+    def test_skip_when_same_day_value_changes(self):
+        # Same observation day must not re-publish (oracle once-per-day).
         watermark = {'observation_date': '2026-09-19', 'value': 3.20}
-        self.assertFalse(_should_skip_oracle_tip('2026-09-19', 3.22, watermark))
+        self.assertTrue(_should_skip_oracle_tip('2026-09-19', 3.22, watermark))
 
     def test_skip_reread_of_same_tip(self):
         watermark = {'observation_date': '2026-09-19', 'value': 3.20}
