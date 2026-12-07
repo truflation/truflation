@@ -14,7 +14,7 @@ An empty frame is not buffered. A tip that matches the watermark is not buffered
 | ------------------------------------- | ------- |
 | No watermark yet                      | Publish |
 | Newer observation day, any value      | Publish |
-| Same observation day, any value       | Skip    |
+| Same or older observation day, any value | Skip |
 
 Same-day value changes (manual recomputes, source fixes) stay in MariaDB / the API; they do not mint a second TN tip for that observation day.
 

@@ -54,6 +54,11 @@ class TestOracleTipRecords(unittest.TestCase):
         watermark = {'observation_date': '2026-09-19', 'value': 3.20}
         self.assertTrue(_should_skip_oracle_tip('2026-09-19', 3.22, watermark))
 
+    def test_skip_when_observation_day_is_older_than_watermark(self):
+        # Older tip must not publish or rewind the watermark (truf-data-provider#823).
+        watermark = {'observation_date': '2026-09-20', 'value': 3.20}
+        self.assertTrue(_should_skip_oracle_tip('2026-09-19', 3.10, watermark))
+
     def test_skip_reread_of_same_tip(self):
         watermark = {'observation_date': '2026-09-19', 'value': 3.20}
         self.assertTrue(_should_skip_oracle_tip('2026-09-19', 3.20, watermark))
