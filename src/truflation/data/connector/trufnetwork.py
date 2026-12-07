@@ -294,17 +294,19 @@ def _oracle_tip(data: pd.DataFrame) -> tuple[str, object] | None:
 
 
 def _should_skip_oracle_tip(obs_date: str, tip_value, watermark: dict | None) -> bool:
-    """Skip only when this is the same observation day and the same value we already published.
+    """Skip when this observation day was already published, even if the value changed.
 
-    A newer observation day publishes even when the number is unchanged.
-    The same observation day with a different value publishes (the tip was rewritten).
-    No watermark means we have not published this tip state yet.
+    Oracle tips are once-per-observation-day: markets settle on the first print, and
+    a same-day recompute must not mint a second on-chain event_time (see
+    trufnetwork/truf-data-provider#823 / #841). A newer observation day still
+    publishes, including a flat print. No watermark means we have not published
+    this tip state yet.
+
+    tip_value is unused; kept so drain/write call sites stay stable.
     """
     if not watermark:
         return False
-    if watermark.get('observation_date') != obs_date:
-        return False
-    return _values_equal(watermark.get('value'), tip_value)
+    return watermark.get('observation_date') == obs_date
 
 
 def _wait_for_tx(client, tx, timeout=TX_TIMEOUT):
